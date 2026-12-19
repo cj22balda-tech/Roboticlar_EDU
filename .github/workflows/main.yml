@@ -17,17 +17,19 @@ jobs:
           java-version: '17'
           distribution: 'temurin'
 
-      - name: Dar permisos a Gradle
-        working-directory: ./Roboticlar_EDU
-        run: chmod +x gradlew
+      - name: Instalar y configurar Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.7'
 
       - name: Compilar APK Debug
         working-directory: ./Roboticlar_EDU
-        run: ./gradlew assembleDebug
+        run: gradle assembleDebug
 
       - name: Subir APK listo
         uses: actions/upload-artifact@v4
         with:
           name: app-debug
           path: Roboticlar_EDU/app/build/outputs/apk/debug/app-debug.apk
+
 
